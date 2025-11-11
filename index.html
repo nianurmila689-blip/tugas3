@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Profil Pribadi Saya</title>
+  <!--
+    index.html untuk tugas: Profil Pribadi Saya
+    - Memuat: paragraf identitas, tabel biodata, daftar (ul/ol), form, gambar profil
+    - Menggunakan atribut global (id, class, title) dan Flexbox untuk layout
+  -->
+  <style>
+    /* Reset sederhana */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+      padding: 20px;
+      background: violet;
+      color: black;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+    }
+
+    /* Layout utama menggunakan Flexbox */
+    .container {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+
+    /* Kolom kiri: info & tabel */
+    .profile {
+      flex: 1 1 320px;
+      background: pink;
+      padding: 16px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(80, 24, 24, 0.06);
+    }
+
+    .profile img {
+      display: block;
+      margin: 1 auto 10px auto;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .profile p {
+      margin-bottom: 8px;
+    }
+
+    table.biodata {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    table.biodata caption {
+      font-weight: bold;
+      margin-bottom: 8px;
+      text-align: left;
+    }
+
+    table.biodata td, table.biodata th {
+      border: 1px solid burlywood;
+      padding: 8px;
+    }
+
+    /* Kolom kanan: daftar & form */
+    .side {
+      flex: 1 1 320px;
+      background: peachpuff;
+      padding: 16px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    h2 { margin-bottom: 10px; font-size: 1.1rem; }
+
+    ul, ol {
+      margin-left: 18px;
+      margin-bottom: 12px;
+    }
+
+    form .form-row {
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input[type="text"], input[type="email"] {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid blue;
+      border-radius: 6px;
+    }
+
+    .inline {
+      display: inline-block;
+      margin-right: 10px;
+      vertical-align: middle;
+    }
+
+    .checkbox-group, .radio-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button[type="submit"] {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: peachpuff;
+      color: blue;
+      font-weight: 600;
+    }
+
+    /* Responsif sederhana */
+    @media (max-width: 720px) {
+      .container { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header id="page-header" title="Halaman Profil Pribadi">
+    <h1>Profil Pribadi Saya</h1>
+    <p class="subtitle" title="Subjudul halaman">Halaman Profil Mahasiswa — tugas HTML dasar</p>
+  </header>
+
+  <main class="container" id="main-content" role="main">
+    <!-- KIRI: Profil ringkas, gambar, dan tabel biodata -->
+    <section class="profile" id="section-profil" title="Bagian Profil">
+      <!-- Gambar profil (relative path). Letakkan file gambar di folder 'assets/profile.jpg' -->
+      <img src="fotocu.jpg" alt="Foto Profil Saya" width="200" height="200" id="foto-profil" title="Gambar Profil" />
+
+      <!-- Minimal 3 paragraf: Nama lengkap, NIM, Hobi -->
+      <p id="nama-lengkap" class="info" title="Nama lengkap">Nama: <strong>Nia Nurmila</strong></p>
+      <p id="nim" class="info" title="Nomor Induk Mahasiswa">NIM: <strong>246270003</strong></p>
+      <p id="hobi" class="info" title="Hobi utama">Hobi: <strong>Menggambar, Memasak, dan Membaca</strong></p>
+
+      <!-- Tabel biodata -->
+      <table class="biodata" id="tabel-biodata" title="Tabel Biodata">
+        <caption>Biodata</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Nama</th>
+            <td>Nia Nurmila</td>
+          </tr>
+          <tr>
+            <th scope="row">Tanggal Lahir</th>
+            <td>13 February 2006</td>
+          </tr>
+          <tr>
+            <th scope="row">Alamat</th>
+            <td>Jl. pengawu</td>
+          </tr>
+          <tr>
+            <th scope="row">Email</th>
+            <td>nianurmia689@gmail.com</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- KANAN: Daftar hobi & Form input -->
+    <aside class="side" id="section-side" title="Daftar & Form">
+      <h2 id="judul-hobi" title="Daftar Hobi">Daftar Hobi / Aktivitas</h2>
+
+      <!-- Unordered list -->
+      <h3 title="Hobi tidak berurutan">Hobi (Unordered List)</h3>
+      <ul id="list-hobi" class="hobi-list" title="Daftar hobi tidak berurutan">
+        <li class="hobi-item">Menggambar</li>
+        <li class="hobi-item">Memasak</li>
+        <li class="hobi-item">Membaca</li>
+      </ul>
+
+      <!-- Ordered list -->
+      <h3 title="Hobi berurutan">Prioritas Hobi (Ordered List)</h3>
+      <ol id="list-prioritas" class="hobi-priority" title="Daftar hobi berurutan">
+        <li>Menggambar (gambar-gambar random)</li>
+        <li>Memasak (Memasak makanan kampung,makanan ringan )</li>
+        <li>Membaca (cerpen,novel)</li>
+      </ol>
+
+      <hr />
+
+      <h2 title="Formulir untuk mencoba input">Formulir Kontak Sederhana</h2>
+      <!-- Form sederhana sesuai tugas -->
+      <form id="form-profil" class="form-profil" action="#" method="post" title="Formulir profil" onsubmit="alert('Form submitted (demo).'); return false;">
+        <div class="form-row">
+          <label for="input-nama">Nama</label>
+          <input type="text" id="input-nama" name="nama" placeholder="Masukkan nama lengkap" required title="Masukkan nama Anda" />
+        </div>
+
+        <div class="form-row">
+          <label for="input-email">Email</label>
+          <input type="email" id="input-email" name="email" placeholder="contoh@email.com" required title="Masukkan email" />
+        </div>
+
+        <div class="form-row">
+          <label>Jenis Kelamin</label>
+          <div class="radio-group" title="Pilih jenis kelamin">
+            <label class="inline"><input type="radio" name="jk" value="Laki-laki" required /> Laki-laki</label>
+            <label class="inline"><input type="radio" name="jk" value="Perempuan" /> Perempuan</label>
+            <label class="inline"><input type="radio" name="jk" value="Lainnya" /> Lainnya</label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label>Hobi (pilih minimal satu)</label>
+          <div class="checkbox-group" title="Pilih hobi">
+            <label class="inline"><input type="checkbox" name="hobi" value="Membaca" /> Membaca</label>
+            <label class="inline"><input type="checkbox" name="hobi" value="Ngoding" /> Memasak</label>
+            <label class="inline"><input type="checkbox" name="hobi" value="Fotografi" /> Menyanyi</label>
+            <label class="inline"><input type="checkbox" name="hobi" value="Olahraga" /> Olahraga</label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <button type="submit" id="btn-submit" class="btn-primary" title="Kirim formulir">Submit</button>
+        </div>
+      </form>
+    </aside>
+  </main>
+
+  <footer id="footer" title="Keterangan Footer" style="margin-top:18px; text-align:center; font-size:0.9rem;background-color:blue; color:white; padding:12px; border-radius:8px;">
+    <p>Halaman Profil Mahasiswa — Menggunakan Data Asli Saya.</p>
+  </footer>
+</body>
+</html>
